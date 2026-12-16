@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}校園人生模擬器{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週 / 共 {{ last_week }} 週</span></header>
+    <section class="dashboard" aria-label="玩家狀態">
+      {% for key in ['stamina', 'stress', 'mood'] %}
+      {% set value = state.player|attr(key) %}
+      <div><div class="stat-title"><span>{{ stat_labels[key] }}</span><strong>{{ value }}</strong></div>
+        <div class="track" role="progressbar" aria-label="{{ stat_labels[key] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ value }}">
+          <div class="fill{% if key == 'stress' and value >= stress_warning %} danger{% endif %}" style="width: {{ value }}%"></div>
+        </div>
+      </div>
+      {% endfor %}
+      {% for key in ['money', 'ability', 'study_hours'] %}
+      <div class="number-stat"><span>{{ stat_labels[key] }}</span><strong>{{ state.player|attr(key) }}</strong></div>
+      {% endfor %}
+    </section>
+    {% if state.last_message %}<p class="message" role="status">{{ state.last_message }}</p>{% endif %}
+    <main>{% block content %}{% endblock %}</main>
+    <footer>校園人生模擬器・期末專案 Demo</footer>
+  </div>
+</body>
+</html>

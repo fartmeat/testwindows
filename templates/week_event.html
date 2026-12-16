@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="week-label">第 {{ state.week }} 週・校園事件</p>
+<h1>{{ event.title }}</h1>
+<p class="event-text">{{ event.text }}</p>
+<h2>選擇本週回應</h2>
+<form method="post" action="{{ url_for('event') }}" class="choices">
+  {% for choice in choices %}<div class="choice">
+    <button type="submit" name="choice_index" value="{{ choice.index }}"{% if choice.errors %} disabled{% endif %}>{{ choice.label }}</button>
+    {% if choice.errors %}<p class="muted">{{ choice.errors|join('、') }}</p>{% endif %}
+  </div>{% endfor %}
+</form>
+{% endblock %}

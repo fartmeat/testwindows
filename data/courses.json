@@ -1,0 +1,10 @@
+[
+  {"id": "calc", "name": "微積分", "category": "必修", "credits": 3, "true_sweet": 4, "true_cool": 3, "true_solid": 8},
+  {"id": "eng1", "name": "大一英文", "category": "必修", "credits": 2, "true_sweet": 6, "true_cool": 6, "true_solid": 4},
+  {"id": "film", "name": "電影與社會", "category": "通識", "credits": 2, "true_sweet": 8, "true_cool": 8, "true_solid": 3},
+  {"id": "astro", "name": "天文學導論", "category": "通識", "credits": 2, "true_sweet": 6, "true_cool": 7, "true_solid": 5},
+  {"id": "prog", "name": "程式設計入門", "category": "選修", "credits": 3, "true_sweet": 5, "true_cool": 3, "true_solid": 9},
+  {"id": "psych", "name": "心理學概論", "category": "選修", "credits": 3, "true_sweet": 7, "true_cool": 5, "true_solid": 6},
+  {"id": "econ", "name": "經濟學原理", "category": "選修", "credits": 3, "true_sweet": 3, "true_cool": 4, "true_solid": 8},
+  {"id": "board", "name": "桌遊設計實務", "category": "通識", "credits": 2, "true_sweet": 9, "true_cool": 8, "true_solid": 2}
+]

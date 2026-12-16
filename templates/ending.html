@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Demo 結束｜校園人生模擬器{% endblock %}
+{% block content %}
+<section class="ending-card">
+  <p class="week-label">Demo 結束</p><h1>{{ ending.title }}</h1>
+  {% if ending.crisis_reason %}<p class="errors">{{ ending.crisis_reason }}</p>{% endif %}
+  <h2>你的學期紀錄</h2>
+  <dl class="final-stats">{% for label, value in ending.stats.items() %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
+  <h2>已選課程</h2>
+  <ul class="course-summary">{% for course in ending.courses %}<li>{{ course.name }}（{{ course.credits }} 學分）<span>評價甜度 {{ course.shown_sweet }}／涼度 {{ course.shown_cool }}／扎實度 {{ course.shown_solid }}</span></li>{% else %}<li>尚未完成選課。</li>{% endfor %}</ul>
+  <p class="message">{{ ending.footer }}</p>
+  <form method="post" action="{{ url_for('reset') }}"><button type="submit">再玩一次</button></form>
+</section>
+{% endblock %}

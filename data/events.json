@@ -1,0 +1,35 @@
+[
+  {
+    "id": "late_night_snack",
+    "title": "學長姐揪吃宵夜",
+    "text": "晚上十一點，系上學長姐在群組揪吃鹽酥雞。明天早八還有微積分……",
+    "weeks": [2, 3, 4],
+    "weight": 1,
+    "choices": [
+      {"label": "跟！人生苦短", "require": {"money": 200}, "effects": {"money": -200, "mood": 12, "stamina": -8}},
+      {"label": "已讀不回，去睡覺", "effects": {"stamina": 5, "mood": -3}}
+    ]
+  },
+  {
+    "id": "group_report",
+    "title": "分組報告有人擺爛",
+    "text": "分組報告快到截止日，還有組員沒有交出負責的內容。你決定怎麼辦？",
+    "weeks": [2, 3, 4],
+    "weight": 1,
+    "choices": [
+      {"label": "自己扛下來", "effects": {"stress": 10, "ability": 3, "mood": -5}},
+      {"label": "跟組員好好溝通", "require": {"mood": 40}, "effects": {"mood": -3, "stress": 3}}
+    ]
+  },
+  {
+    "id": "overtime",
+    "title": "打工店長問你要不要加班",
+    "text": "店裡臨時缺人，店長問你今天能不能留下來加班。書包裡還放著沒讀完的課本。",
+    "weeks": [2, 3, 4],
+    "weight": 1,
+    "choices": [
+      {"label": "接！賺錢要緊", "effects": {"money": 400, "stamina": -10}},
+      {"label": "婉拒，回去讀書", "effects": {"study_hours": 5, "mood": -2}}
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="week-label">第 {{ state.week }} 週</p>
+<h1>這週，把時間留給什麼？</h1>
+<p>選擇一個行動，接著看看校園裡會發生什麼事。課業負擔也會影響本週數值。</p>
+<form method="post" action="{{ url_for('action') }}" class="choices">
+  {% for action in actions %}<div class="choice">
+    <button type="submit" name="action_id" value="{{ action.id }}"{% if action.errors %} disabled title="{{ action.errors|join('、') }}"{% endif %}>{{ action.label }}</button>
+    {% if action.errors %}<p class="muted">{{ action.errors|join('、') }}</p>{% endif %}
+  </div>{% endfor %}
+</form>
+{% endblock %}

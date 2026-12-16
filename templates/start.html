@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <p class="week-label">你的新學期</p>
+  <h1>課表由你選，<br>日子由你過。</h1>
+  <p>第 1 週先選課，第 2～{{ last_week }} 週每週選一個行動，再回應一個校園事件。</p>
+  <p>讀書、打工、社交或休息，你會過出什麼樣的大學生活？</p>
+  <form method="post" action="{{ url_for('new') }}"><button type="submit">開始新學期</button></form>
+</section>
+{% endblock %}
