@@ -8,21 +8,22 @@
 </head>
 <body>
   <div class="page">
-    <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週 / 共 {{ last_week }} 週</span></header>
+    <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週{% if turn is defined %}・{{ turn.label }}{% endif %} / 共 {{ last_week }} 週</span></header>
     <section class="dashboard" aria-label="玩家狀態">
-      {% for key in ['stamina', 'stress', 'mood'] %}
-      {% set value = state.player|attr(key) %}
-      <div><div class="stat-title"><span>{{ stat_labels[key] }}</span><strong>{{ value }}</strong></div>
-        <div class="track" role="progressbar" aria-label="{{ stat_labels[key] }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ value }}">
-          <div class="fill{% if key == 'stress' and value >= stress_warning %} danger{% endif %}" style="width: {{ value }}%"></div>
+      {% for bar in bars %}
+      <div><div class="stat-title"><span>{{ bar.label }}</span><strong>{{ bar.value }}{% if bar.delta %} <small class="delta {{ 'up' if bar.good else 'down' }}">{{ '%+d'|format(bar.delta) }}</small>{% endif %}</strong></div>
+        <div class="track" role="progressbar" aria-label="{{ bar.label }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ bar.value }}">
+          <div class="fill{% if bar.danger %} danger{% endif %}{% if bar.delta %} animate{% endif %}" style="width: {{ bar.value }}%; --from: {{ bar.before }}%; --to: {{ bar.value }}%"></div>
+          {% if bar.delta > 0 %}<div class="bar-change {{ 'gain' if bar.good else 'loss' }}" style="left: {{ bar.before }}%; width: {{ bar.delta }}%"></div>
+          {% elif bar.delta < 0 %}<div class="bar-change {{ 'gain' if bar.good else 'loss' }} ghost" style="left: {{ bar.value }}%; width: {{ -bar.delta }}%"></div>{% endif %}
         </div>
       </div>
       {% endfor %}
-      {% for key in ['money', 'ability', 'study_hours'] %}
+      {% for key in ['money', 'ability'] %}
       <div class="number-stat"><span>{{ stat_labels[key] }}</span><strong>{{ state.player|attr(key) }}</strong></div>
       {% endfor %}
     </section>
-    {% if state.last_message %}<p class="message" role="status">{{ state.last_message }}</p>{% endif %}
+    {% if state.last_message %}<p class="message" role="status">{{ state.last_message|colorize }}</p>{% endif %}
     <main>{% block content %}{% endblock %}</main>
     <footer>校園人生模擬器・期末專案 Demo</footer>
   </div>

@@ -5,13 +5,15 @@
 <p>預算 {{ start_points }} 點，至少 {{ min_credits }} 學分、最多 {{ max_credits }} 學分。必修免費且一定要修。</p>
 <p class="muted">學長姐的評價不一定準。勾選後請按「試算」，更新點數、學分與送出狀態。</p>
 {% if registration.errors %}<ul class="errors" role="alert">{% for error in registration.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+{% if registration.warnings %}<p class="warnings" role="alert">{{ registration.warnings|join('。') }}。熱門課（評價越甜、越涼）越難選上。</p>{% endif %}
 <form method="post" action="{{ url_for('register') }}">
   <div class="table-scroll"><table>
     <caption>學長姐課程評價</caption>
-    <thead><tr><th scope="col">課名</th><th scope="col">類別</th><th scope="col">學分</th><th scope="col">評價甜度</th><th scope="col">評價涼度</th><th scope="col">評價扎實度</th><th scope="col">點數成本</th><th scope="col">選課</th></tr></thead>
+    <thead><tr><th scope="col">課名</th><th scope="col">類別</th><th scope="col">學分</th><th scope="col">評價甜度</th><th scope="col">評價涼度</th><th scope="col">評價扎實度</th><th scope="col">點數成本</th>{% if registration.over_budget %}<th scope="col">預估中籤率</th>{% endif %}<th scope="col">選課</th></tr></thead>
     <tbody>{% for course in courses %}<tr>
       <th scope="row"><label for="course-{{ course.id }}">{{ course.name }}</label></th><td>{{ course.category }}</td><td>{{ course.credits }}</td>
       <td>{{ course.shown_sweet }}</td><td>{{ course.shown_cool }}</td><td>{{ course.shown_solid }}</td><td>{{ course.cost }}</td>
+      {% if registration.over_budget %}<td>{{ '%.0f%%'|format(course.chance * 100) if course.chance is not none else '—' }}</td>{% endif %}
       <td>{% if course.category == '必修' %}
         <input type="hidden" name="course_ids" value="{{ course.id }}">
         <input id="course-{{ course.id }}" type="checkbox" checked disabled aria-label="{{ course.name }}，必修">

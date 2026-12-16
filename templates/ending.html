@@ -1,14 +1,49 @@
 {% extends "base.html" %}
-{% block title %}Demo 結束｜校園人生模擬器{% endblock %}
+{% block title %}{{ ending.name }}｜校園人生模擬器{% endblock %}
 {% block content %}
 <section class="ending-card">
-  <p class="week-label">Demo 結束</p><h1>{{ ending.title }}</h1>
-  {% if ending.crisis_reason %}<p class="errors">{{ ending.crisis_reason }}</p>{% endif %}
-  <h2>你的學期紀錄</h2>
+  <p class="week-label">學期結束</p>
+  <h1>{{ ending.name }}</h1>
+  <p>{{ ending.description }}</p>
+  <h2>稱號：{{ ending.title }}</h2>
+  {% if ending.near_misses %}
+  <div class="near-miss"><strong>差一點就達成</strong>
+    <ul>{% for hint in ending.near_misses %}<li>{{ hint }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
   <dl class="final-stats">{% for label, value in ending.stats.items() %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>
-  <h2>已選課程</h2>
-  <ul class="course-summary">{% for course in ending.courses %}<li>{{ course.name }}（{{ course.credits }} 學分）<span>評價甜度 {{ course.shown_sweet }}／涼度 {{ course.shown_cool }}／扎實度 {{ course.shown_solid }}</span></li>{% else %}<li>尚未完成選課。</li>{% endfor %}</ul>
-  <p class="message">{{ ending.footer }}</p>
-  <form method="post" action="{{ url_for('reset') }}"><button type="submit">再玩一次</button></form>
 </section>
+{% if ending.show_report %}
+<section>
+  <h2>成績單</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>課名</th><th>學分</th><th>平時表現</th><th>期中</th><th>期末</th><th>總成績</th><th>等第</th></tr></thead>
+      <tbody>{% for course in ending.report_courses %}
+        <tr{% if course.failed %} class="failed"{% endif %}>
+          <td>{{ course.name }}</td><td>{{ course.credits }}</td><td>{{ course.coursework }}</td>
+          <td>{{ course.midterm if course.midterm is not none else '—' }}</td>
+          <td>{{ course.final if course.final is not none else '—' }}</td>
+          <td>{{ course.total if course.total is not none else '—' }}</td><td>{{ course.grade }}</td>
+        </tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  <p>學期 GPA：{{ '%.2f'|format(ending.gpa) }}</p>
+  <p>修得學分：{{ ending.earned_credits }}</p>
+</section>
+{% endif %}
+<section>
+  <h2>真相揭曉</h2>
+  <p>學長姐的評價，跟你想的一樣嗎？</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>課名</th><th>甜度（評價 → 真實）</th><th>涼度（評價 → 真實）</th><th>扎實度（評價 → 真實）</th></tr></thead>
+      <tbody>{% for course in ending.truth_courses %}
+        <tr><td>{{ course.name }}{% if course.assigned %}<span class="muted">（遞補）</span>{% endif %}</td>{% for key in ('sweet', 'cool', 'solid') %}<td class="{{ course[key].css_class }}">{{ course[key].text }}</td>{% endfor %}</tr>
+      {% else %}<tr><td colspan="4">尚未完成選課。</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+<form method="post" action="{{ url_for('reset') }}"><button type="submit">再玩一次</button></form>
 {% endblock %}

@@ -8,7 +8,7 @@ body { margin: 0; background: var(--ground); color: var(--ink); font-family: "Mi
 .dashboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin: 24px 0; }
 .stat-title, .number-stat { display: flex; justify-content: space-between; gap: 8px; }
 .number-stat { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.track { height: 8px; background: var(--ground); margin-top: 8px; overflow: hidden; }
+.track { position: relative; height: 12px; background: var(--ground); margin-top: 8px; overflow: hidden; border-radius: 6px; }
 .fill { height: 100%; background: var(--blue); }
 .fill.danger { background: var(--red); }
 main { border-top: 1px solid var(--line); padding: 24px 0; min-height: 300px; }
@@ -54,3 +54,30 @@ footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--lin
   .choices { grid-template-columns: 1fr; }
   .final-stats { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 結局成績單整列標紅，真相欄位依比較結果上色。 */
+tr.failed, .truth-down { color: var(--red); }
+.truth-up { color: #18733c; }
+
+/* 超出選課預算是警告，仍可送出課表參加抽籤。 */
+.warnings { color: #805d00; background: #fff4cb; padding: 12px 16px; }
+
+/* 數值變化：綠色是變好、紅色是變差 */
+.delta { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 600; white-space: nowrap; }
+.delta.up { color: #18733c; background: #e3f4e8; }
+.delta.down { color: var(--red); background: #fbe6e6; }
+
+/* 進度條變化：從舊長度滑到新長度，並標出這次變動的那一段 */
+.fill.animate { animation: bar-slide 0.6s ease-out; }
+@keyframes bar-slide { from { width: var(--from); } to { width: var(--to); } }
+.bar-change { position: absolute; top: 0; height: 100%; animation: bar-fade 2.5s ease-out forwards; }
+.bar-change.gain { background: #2e9d55; }
+.bar-change.loss { background: repeating-linear-gradient(45deg, var(--red) 0 4px, #f2b8bf 4px 8px); }
+.bar-change.ghost { animation-delay: 0.3s; }
+@keyframes bar-fade { from { opacity: 1; } to { opacity: 0.35; } }
+.stat-title small.delta { font-size: 0.8em; margin-left: 4px; }
+@media (prefers-reduced-motion: reduce) { .fill.animate, .bar-change { animation: none; } }
+
+/* 結局頁「差一點就達成」 */
+.near-miss { background: #fff7e0; border-left: 4px solid #d79b00; padding: 10px 16px; margin: 12px 0; }
+.near-miss ul { margin: 6px 0 0; padding-left: 20px; }

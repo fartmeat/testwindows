@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}第 {{ state.week }} 週｜期末考週{% endblock %}
+{% block content %}
+<h1>第 {{ state.week }} 週｜期末考週</h1>
+<div class="table-scroll"><table>
+  <caption>期末考成績</caption>
+  <thead><tr><th scope="col">課名</th><th scope="col">期末考分數</th></tr></thead>
+  <tbody>{% for course in exam_courses %}<tr>
+    <th scope="row">{{ course.name }}</th><td>{{ course.score }}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+<form method="post" action="{{ url_for('continue_exam') }}"><button type="submit">查看成績單</button></form>
+{% endblock %}

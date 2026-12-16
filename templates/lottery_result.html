@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}選課結果｜校園人生模擬器{% endblock %}
+{% block content %}
+<h1>第 1 週｜選課結果公布</h1>
+<div class="table-scroll"><table>
+  <thead><tr><th>課名</th><th>學分</th><th>結果</th></tr></thead>
+  <tbody>{% for course in lottery_courses %}<tr>
+    <td>{{ course.name }}</td><td>{{ course.credits }}</td>
+    <td class="{{ 'truth-up' if course.won else 'truth-down' }}">{{ '✔ 選上' if course.won else '✘ 落選' }}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+<p>目前學分 {{ current_credits }} / 最低 {{ min_credits }}</p>
+{% if current_credits < min_credits %}<p class="errors">學分不足，第 2 週加退選記得加簽！</p>{% endif %}
+<form method="post" action="{{ url_for('continue_lottery') }}"><button type="submit">進入第 2 週</button></form>
+{% endblock %}

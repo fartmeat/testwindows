@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="week-label">第 {{ state.week }} 週・校園事件</p>
+<p class="week-label">第 {{ state.week }} 週｜{{ turn.label }}發生的事</p>
 <h1>{{ event.title }}</h1>
 <p class="event-text">{{ event.text }}</p>
 <h2>選擇本週回應</h2>

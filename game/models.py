@@ -7,18 +7,22 @@ from . import config
 
 
 class Phase(Enum):
-    """列出目前 Demo 有的階段，避免到處手寫字串。"""
+    """列出日常與考試階段，避免到處手寫字串。"""
 
     START = "START"
     REGISTRATION = "REGISTRATION"
+    LOTTERY_RESULT = "LOTTERY_RESULT"
+    ADD_DROP = "ADD_DROP"
     WEEK_ACTION = "WEEK_ACTION"
     WEEK_EVENT = "WEEK_EVENT"
+    MIDTERM = "MIDTERM"
+    FINAL = "FINAL"
     ENDING = "ENDING"
 
 
 @dataclass
 class Course:
-    """真實屬性供規則計算；之後的畫面只使用 shown 開頭的評價值。"""
+    """真實屬性供規則計算；結局前的畫面只使用 shown 開頭的評價值。"""
 
     id: str
     name: str
@@ -40,7 +44,7 @@ class Course:
         """還原含評價值的課程；原始 JSON 的評價要由選課模組產生。"""
         return cls(**data)
 
-    # 擴充點：第 16 週的真實屬性揭曉留待完整版實作。
+    # 擴充點：新增課程屬性時，同步調整結局的真相揭曉欄位。
 
 
 @dataclass
@@ -52,7 +56,7 @@ class Player:
     mood: int = config.INITIAL_MOOD
     money: int = config.INITIAL_MONEY
     ability: int = config.INITIAL_ABILITY
-    study_hours: int = config.INITIAL_STUDY_HOURS
+    coursework: int = config.INITIAL_COURSEWORK
     # default_factory 讓每位玩家擁有自己的清單，不會共用同一份。
     course_ids: list[str] = field(default_factory=list)
     action_log: list[str] = field(default_factory=list)
@@ -89,10 +93,21 @@ class GameState:
     player: Player = field(default_factory=Player)
     courses: list[Course] = field(default_factory=list)
     current_event_id: str | None = None
+    turn: int = 0
+    events_this_week: int = 0
+    selected_ids: list[str] = field(default_factory=list)
+    lottery_results: dict[str, bool] = field(default_factory=dict)
+    add_bonus: float = 0.0
+    add_event_done: bool = False
+    add_attempted: list[str] = field(default_factory=list)
+    assigned_ids: list[str] = field(default_factory=list)
     last_message: str = ""
     crisis_reason: str | None = None
     # 擴充點：之後可將剩餘點數部分轉存，Demo 只記錄數字。
     leftover_points: int = config.START_POINTS
+    midterm_scores: dict[str, int] = field(default_factory=dict)
+    final_scores: dict[str, int] = field(default_factory=dict)
+    total_scores: dict[str, int] = field(default_factory=dict)
 
     def to_dict(self) -> dict:
         """列舉要轉成字串，巢狀資料也要轉成普通字典。"""
@@ -107,4 +122,8 @@ class GameState:
         values["phase"] = Phase(data["phase"])
         values["player"] = Player.from_dict(data["player"])
         values["courses"] = [Course.from_dict(item) for item in data["courses"]]
+        for name in ("selected_ids", "add_attempted", "assigned_ids"):
+            values[name] = list(data.get(name, []))
+        for name in ("midterm_scores", "final_scores", "total_scores", "lottery_results"):
+            values[name] = dict(data.get(name, {}))
         return cls(**values)

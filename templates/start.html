@@ -3,7 +3,7 @@
 <section class="intro">
   <p class="week-label">你的新學期</p>
   <h1>課表由你選，<br>日子由你過。</h1>
-  <p>第 1 週先選課，第 2～{{ last_week }} 週每週選一個行動，再回應一個校園事件。</p>
+  <p>第 1 週選課後公布抽籤結果；第 2 週先加退選，再進入週末。之後日常週分平日與週末各選一個行動，每週最多遇到一個突發事件。第 {{ midterm_week }}、{{ final_week }} 週是考試週。</p>
   <p>讀書、打工、社交或休息，你會過出什麼樣的大學生活？</p>
   <form method="post" action="{{ url_for('new') }}"><button type="submit">開始新學期</button></form>
 </section>

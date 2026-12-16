@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}加退選｜校園人生模擬器{% endblock %}
+{% block content %}
+<h1>第 2 週｜加退選</h1>
+{% if not state.add_event_done %}
+  <h2>{{ add_event.title }}</h2>
+  <p class="event-text">{{ add_event.text }}</p>
+  <form method="post" action="{{ url_for('add_drop_event') }}" class="choices">
+    {% for choice in add_event.choices %}<div class="choice">
+      <button type="submit" name="choice_index" value="{{ loop.index0 }}">{{ choice.label }}</button>
+    </div>{% endfor %}
+  </form>
+{% else %}
+  <p>目前學分 {{ current_credits }} / {{ min_credits }}～{{ max_credits }}</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>課名</th><th>學分</th><th>加簽</th></tr></thead>
+    <tbody>{% for course in add_courses %}<tr>
+      <td>{{ course.name }}</td><td>{{ course.credits }}</td>
+      <td><form method="post" action="{{ url_for('add_drop_apply') }}">
+        <input type="hidden" name="course_id" value="{{ course.id }}">
+        <button type="submit"{% if course.errors %} disabled title="{{ course.errors|join('、') }}"{% endif %}>申請加簽</button>
+        <span>成功率 {{ '%.0f%%'|format(course.chance * 100) }}</span>
+        {% if course.errors %}<span class="muted">{{ course.errors|join('、') }}</span>{% endif %}
+      </form></td>
+    </tr>{% else %}<tr><td colspan="3">所有選修都已在課表中。</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <form method="post" action="{{ url_for('add_drop_finish') }}"><button type="submit">結束加退選</button></form>
+{% endif %}
+{% endblock %}

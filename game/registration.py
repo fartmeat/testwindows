@@ -15,6 +15,8 @@ class RegistrationResult:
     total_cost: int
     total_credits: int
     errors: list[str]
+    over_budget: int
+    warnings: list[str]
 
 
 def validate_registration(selected_ids: list[str], courses: list[Course]) -> RegistrationResult:
@@ -29,8 +31,8 @@ def validate_registration(selected_ids: list[str], courses: list[Course]) -> Reg
     chosen = [course for course in courses if course.id in selected]
     total_cost = sum(calc_course_cost(course) for course in chosen)
     total_credits = sum(course.credits for course in chosen)
-    if total_cost > config.START_POINTS:
-        errors.append(f"點數超支 {total_cost - config.START_POINTS} 點")
+    over_budget = max(0, total_cost - config.START_POINTS)
+    warnings = [f"超出 {over_budget} 點，選修課可能落選"] if over_budget else []
     if total_credits < config.MIN_CREDITS:
         errors.append(f"還差 {config.MIN_CREDITS - total_credits} 學分才達最低 {config.MIN_CREDITS} 學分")
     if total_credits > config.MAX_CREDITS:
@@ -39,4 +41,4 @@ def validate_registration(selected_ids: list[str], courses: list[Course]) -> Reg
                if course.category == "必修" and course.id not in selected]
     if missing:
         errors.append("缺少必修：" + "、".join(missing))
-    return RegistrationResult(not errors, total_cost, total_credits, errors)
+    return RegistrationResult(not errors, total_cost, total_credits, errors, over_budget, warnings)

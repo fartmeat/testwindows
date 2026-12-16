@@ -7,10 +7,13 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from game import config, engine
 from game.models import GameState
+from game.ui import bar_values, bar_view, colorize_message
 
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
+# 讓模板可以用 {{ 文字|colorize }} 把數值變化標成紅綠色。
+app.jinja_env.filters["colorize"] = colorize_message
 app.config["SECRET_KEY"] = config.SECRET_KEY
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -24,8 +27,11 @@ if (
 
 
 def load_state() -> GameState:
-    """從 session 還原狀態，第一次進站時建立開始畫面狀態。"""
-    return GameState.from_dict(session["state"]) if "state" in session else GameState()
+    """還原狀態；舊版存檔不相容時，回到開始畫面而不是顯示錯誤。"""
+    try:
+        return GameState.from_dict(session["state"]) if "state" in session else GameState()
+    except (TypeError, KeyError, ValueError):
+        return GameState(last_message="遊戲資料格式已更新，請重新開始新學期。")
 
 
 def save_and_redirect(state: GameState):
@@ -40,6 +46,7 @@ def show_unimplemented(function_name: str):
     state = load_state()
     state.last_message = f"這個功能還沒實作：{function_name}"
     context["state"] = state
+    context["bars"] = bar_view(state.player, None)
     return render_template(template, **context)
 
 
@@ -64,6 +71,9 @@ def index():
         return show_unimplemented(unfinished)
     state = load_state()
     template, context = engine.get_view(state)
+    # 跟上一頁顯示的數值比較，讓進度條從舊長度動到新長度；重新整理不會再動一次。
+    context["bars"] = bar_view(state.player, session.get("shown_bars"))
+    session["shown_bars"] = bar_values(state.player)
     session["state"] = state.to_dict()
     return render_template(template, **context)
 
@@ -71,6 +81,7 @@ def index():
 @app.post("/new")
 def new():
     """請引擎開一局新的遊戲。"""
+    session.pop("shown_bars", None)  # 新局不要從上一局的數值開始動
     return save_and_redirect(engine.new_game())
 
 
@@ -110,3 +121,43 @@ def reset():
     """清除 session，回到開始畫面。"""
     session.clear()
     return redirect("/")
+
+
+@app.post("/continue")
+def continue_exam():
+    """接收考試週的繼續按鈕，由引擎決定下一階段。"""
+    state = load_state()
+    engine.continue_after_exam(state)
+    return save_and_redirect(state)
+
+
+@app.post("/lottery/continue")
+def continue_lottery():
+    """請引擎從抽籤結果前往第 2 週。"""
+    state = load_state()
+    engine.continue_after_lottery(state)
+    return save_and_redirect(state)
+
+
+@app.post("/add-drop/event")
+def add_drop_event():
+    """接收加簽事件選項，規則交由引擎處理。"""
+    state = load_state()
+    engine.choose_add_drop_event(state, request.form.get("choice_index", ""))
+    return save_and_redirect(state)
+
+
+@app.post("/add-drop/apply")
+def add_drop_apply():
+    """接收單門課的加簽申請。"""
+    state = load_state()
+    engine.apply_add_course(state, request.form.get("course_id", ""))
+    return save_and_redirect(state)
+
+
+@app.post("/add-drop/finish")
+def add_drop_finish():
+    """請引擎完成遞補並進入第 2 週週末。"""
+    state = load_state()
+    engine.finish_add_drop(state)
+    return save_and_redirect(state)

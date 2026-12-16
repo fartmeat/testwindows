@@ -3,33 +3,348 @@
     "id": "late_night_snack",
     "title": "學長姐揪吃宵夜",
     "text": "晚上十一點，系上學長姐在群組揪吃鹽酥雞。明天早八還有微積分……",
-    "weeks": [2, 3, 4],
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
     "weight": 1,
     "choices": [
-      {"label": "跟！人生苦短", "require": {"money": 200}, "effects": {"money": -200, "mood": 12, "stamina": -8}},
-      {"label": "已讀不回，去睡覺", "effects": {"stamina": 5, "mood": -3}}
+      {
+        "label": "跟！人生苦短",
+        "require": {
+          "money": 200
+        },
+        "effects": {
+          "money": -200,
+          "mood": 12,
+          "stamina": -8
+        }
+      },
+      {
+        "label": "已讀不回，去睡覺",
+        "effects": {
+          "stamina": 5,
+          "mood": -3
+        }
+      }
     ]
   },
   {
     "id": "group_report",
     "title": "分組報告有人擺爛",
     "text": "分組報告快到截止日，還有組員沒有交出負責的內容。你決定怎麼辦？",
-    "weeks": [2, 3, 4],
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
     "weight": 1,
     "choices": [
-      {"label": "自己扛下來", "effects": {"stress": 10, "ability": 3, "mood": -5}},
-      {"label": "跟組員好好溝通", "require": {"mood": 40}, "effects": {"mood": -3, "stress": 3}}
+      {
+        "label": "自己扛下來",
+        "effects": {
+          "stress": 10,
+          "ability": 3,
+          "mood": -5
+        }
+      },
+      {
+        "label": "跟組員好好溝通",
+        "require": {
+          "mood": 40
+        },
+        "effects": {
+          "mood": -3,
+          "stress": 3
+        }
+      }
     ]
   },
   {
     "id": "overtime",
     "title": "打工店長問你要不要加班",
     "text": "店裡臨時缺人，店長問你今天能不能留下來加班。書包裡還放著沒讀完的課本。",
-    "weeks": [2, 3, 4],
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
     "weight": 1,
     "choices": [
-      {"label": "接！賺錢要緊", "effects": {"money": 400, "stamina": -10}},
-      {"label": "婉拒，回去讀書", "effects": {"study_hours": 5, "mood": -2}}
+      {
+        "label": "接！賺錢要緊",
+        "effects": {
+          "money": 400,
+          "stamina": -10
+        }
+      },
+      {
+        "label": "婉拒，回去讀書",
+        "effects": {
+          "coursework": 5,
+          "mood": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_mountain_rain",
+    "title": "山上突然下大雨",
+    "text": "下課走出教室，外面傾盆大雨。你沒帶傘，下一節課在山上的大樓。",
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "冒雨衝上山",
+        "effects": {
+          "stamina": -8,
+          "mood": -4,
+          "coursework": 3
+        }
+      },
+      {
+        "label": "直接翹課回宿舍",
+        "effects": {
+          "coursework": -5,
+          "stamina": 4
+        }
+      },
+      {
+        "label": "買一把傘",
+        "require": {
+          "money": 150
+        },
+        "effects": {
+          "money": -150
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_club_fair",
+    "title": "社團博覽會",
+    "text": "風雨走廊擠滿社團攤位，熱舞社學長熱情地塞給你一張傳單。",
+    "weeks": [
+      2,
+      3,
+      4
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "報名入社",
+        "require": {
+          "money": 500
+        },
+        "effects": {
+          "money": -500,
+          "mood": 12,
+          "stress": -5,
+          "stamina": -4
+        }
+      },
+      {
+        "label": "收下傳單就好",
+        "effects": {
+          "mood": 2
+        }
+      },
+      {
+        "label": "趕快回去複習",
+        "effects": {
+          "coursework": 3,
+          "mood": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_course_registration_lag",
+    "title": "選課系統當機",
+    "text": "室友搶課失敗崩潰，拜託你陪他熬夜等系統重開。",
+    "weeks": [
+      2,
+      3
+    ],
+    "weight": 1,
+    "choices": [
+      {
+        "label": "陪他熬夜",
+        "effects": {
+          "stamina": -10,
+          "mood": 6
+        }
+      },
+      {
+        "label": "戴上耳機睡覺",
+        "effects": {
+          "stamina": 3,
+          "mood": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_study_group",
+    "title": "讀書會邀約",
+    "text": "同學在期中前組了讀書會，問你要不要一起去圖書館。",
+    "weeks": [
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "參加讀書會",
+        "effects": {
+          "coursework": 6,
+          "stamina": -5,
+          "stress": 2
+        }
+      },
+      {
+        "label": "自己讀比較專心",
+        "effects": {
+          "coursework": 3,
+          "mood": -3
+        }
+      },
+      {
+        "label": "婉拒，先休息",
+        "effects": {
+          "stress": -4,
+          "coursework": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_fridge_problem",
+    "title": "宿舍沒有冰箱",
+    "text": "你買的牛奶放到隔天就壞了。這個月的外食費比想像中還高。",
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weight": 1,
+    "choices": [
+      {
+        "label": "咬牙繼續外食",
+        "require": {
+          "money": 300
+        },
+        "effects": {
+          "money": -300,
+          "mood": 2
+        }
+      },
+      {
+        "label": "改吃泡麵撐過去",
+        "effects": {
+          "stamina": -6,
+          "mood": -4,
+          "money": -50
+        }
+      }
+    ]
+  },
+  {
+    "id": "core_professor_office_hour",
+    "title": "教授的 Office Hour",
+    "text": "上課有一題你完全聽不懂。教授說歡迎來辦公室問問題。",
+    "weeks": [
+      4,
+      5,
+      6,
+      10,
+      11,
+      12,
+      13
+    ],
+    "weight": 1,
+    "choices": [
+      {
+        "label": "鼓起勇氣去問",
+        "effects": {
+          "coursework": 5,
+          "ability": 2,
+          "stress": 3
+        }
+      },
+      {
+        "label": "上網查就好",
+        "effects": {
+          "coursework": 2
+        }
+      },
+      {
+        "label": "算了，考試應該不會考",
+        "effects": {
+          "stress": -3,
+          "coursework": -3
+        }
+      }
     ]
   }
 ]

@@ -1,4 +1,4 @@
-"""讀取與抽選事件；資料不可用時讓玩家遇到平靜的一週。"""
+"""擲骰觸發後才抽選事件；資料不可用時提供備用事件。"""
 
 from copy import deepcopy
 import json
@@ -8,7 +8,7 @@ import random
 
 from . import config
 from .actions import describe_changes
-from .engine import advance_phase, check_crisis, make_rng
+from .engine import check_crisis, make_rng, next_turn
 from .models import GameState, Phase, Player
 
 
@@ -99,6 +99,7 @@ def load_events(path: str | Path) -> list[dict]:
 
 def pick_event(events: list[dict], week: int, rng: random.Random) -> dict:
     """只從本週可出現的事件依權重抽選，沒有候選時使用備用事件。"""
+    # 擴充點：事件指定只在平日或週末出現，留待之後加入。
     available = [event for event in events if week in event["weeks"]]
     if not available:
         return deepcopy(FALLBACK_EVENT)
@@ -120,7 +121,7 @@ def current_event(state: GameState) -> dict:
         return deepcopy(FALLBACK_EVENT)
     loaded = load_events(config.EVENTS_PATH)
     if state.current_event_id is None:
-        event = pick_event(loaded, state.week, make_rng(state.seed, "event", state.week))
+        event = pick_event(loaded, state.week, make_rng(state.seed, "event", state.week, state.turn))
     else:
         event = next((item for item in loaded if item["id"] == state.current_event_id),
                      deepcopy(FALLBACK_EVENT))
@@ -129,7 +130,7 @@ def current_event(state: GameState) -> dict:
 
 
 def resolve_choice(state: GameState, choice_index: int) -> None:
-    """驗證選項後套用效果，檢查危機，最後進入下一週或結局。"""
+    """驗證選項後套用效果；危機就停止，否則接續下一回合或每週結算。"""
     if state.phase != Phase.WEEK_EVENT:
         state.last_message = "目前不是選擇事件回應的階段。"
         return
@@ -144,6 +145,7 @@ def resolve_choice(state: GameState, choice_index: int) -> None:
         return
     before = state.player.to_dict()
     state.player.apply_effects(choice["effects"])
-    check_crisis(state)
+    if check_crisis(state):
+        return
     state.last_message = f"{event['title']}：{choice['label']}。" + describe_changes(before, state.player)
-    advance_phase(state)
+    next_turn(state)
