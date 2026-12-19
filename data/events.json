@@ -346,5 +346,519 @@
         }
       }
     ]
+  },
+  {
+    "id": "orientation_camp",
+    "title": "迎新宿營報名",
+    "text": "系學會在群組裡狂刷宿營報名表，三天兩夜，學長姐說「不去會後悔四年」。報名費 800 元。",
+    "weeks": [
+      2,
+      3,
+      4
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "報名！認識同學最重要",
+        "require": {
+          "money": 800
+        },
+        "effects": {
+          "money": -800,
+          "mood": 12,
+          "stamina": -8,
+          "coursework": -3
+        }
+      },
+      {
+        "label": "只參加晚會那一場",
+        "require": {
+          "money": 200
+        },
+        "effects": {
+          "money": -200,
+          "mood": 5,
+          "stamina": -3
+        }
+      },
+      {
+        "label": "我是邊緣人我驕傲",
+        "effects": {
+          "mood": -4,
+          "stress": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "first_quiz",
+    "title": "突襲小考",
+    "text": "教授走進教室，笑著說「今天來個小考，不算多，算平時成績」。全班倒抽一口氣。",
+    "weeks": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "憑實力硬寫",
+        "effects": {
+          "stress": 5,
+          "coursework": 3,
+          "ability": 1
+        }
+      },
+      {
+        "label": "偷瞄隔壁（他好像也不會）",
+        "effects": {
+          "stress": 8,
+          "coursework": -2
+        }
+      },
+      {
+        "label": "寫完名字就交卷",
+        "effects": {
+          "coursework": -6,
+          "stress": -2,
+          "mood": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "midterm_results",
+    "title": "期中成績公布",
+    "text": "系統跳出通知：期中成績已公布。你盯著那個數字，和你想像中的不太一樣。",
+    "weeks": [
+      9,
+      10
+    ],
+    "weight": 3,
+    "choices": [
+      {
+        "label": "痛定思痛，下半學期重新做人",
+        "effects": {
+          "coursework": 5,
+          "stress": 6,
+          "mood": -3
+        }
+      },
+      {
+        "label": "去吃一頓好的安慰自己",
+        "require": {
+          "money": 300
+        },
+        "effects": {
+          "money": -300,
+          "mood": 8,
+          "stress": -5
+        }
+      },
+      {
+        "label": "已讀成績，假裝沒看到",
+        "effects": {
+          "stress": -3,
+          "coursework": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "roommate_conflict",
+    "title": "室友半夜打電動",
+    "text": "凌晨兩點，室友的鍵盤聲和隊友的吼叫聲還在繼續。你明天早八。",
+    "weeks": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "好好跟他溝通",
+        "effects": {
+          "stress": 3,
+          "mood": 2,
+          "stamina": -2
+        }
+      },
+      {
+        "label": "戴上耳塞硬睡",
+        "effects": {
+          "stamina": -5,
+          "mood": -3
+        }
+      },
+      {
+        "label": "乾脆一起開一局",
+        "effects": {
+          "mood": 8,
+          "stamina": -8,
+          "coursework": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "department_cup",
+    "title": "系際盃缺人",
+    "text": "系隊經理私訊你：「拜託拜託，下週系際盃差一個人，你站著就好。」",
+    "weeks": [
+      10,
+      11,
+      12
+    ],
+    "weight": 2,
+    "choices": [
+      {
+        "label": "上場！為系爭光",
+        "effects": {
+          "stamina": -10,
+          "mood": 10,
+          "stress": -4
+        }
+      },
+      {
+        "label": "去場邊加油就好",
+        "effects": {
+          "mood": 4,
+          "stamina": -2
+        }
+      },
+      {
+        "label": "已讀不回",
+        "effects": {
+          "mood": -3
+        }
+      }
+    ]
+  },
+  {
+    "id": "final_report_deadline",
+    "title": "期末報告死線",
+    "text": "三份期末報告的截止日擠在同一週。組員群組安靜得可怕。",
+    "weeks": [
+      13,
+      14,
+      15
+    ],
+    "weight": 3,
+    "choices": [
+      {
+        "label": "連續熬夜把它們全部做完",
+        "effects": {
+          "stamina": -12,
+          "stress": 8,
+          "coursework": 8,
+          "ability": 2
+        }
+      },
+      {
+        "label": "排好優先順序，一份一份來",
+        "effects": {
+          "stress": 5,
+          "coursework": 4,
+          "stamina": -4
+        }
+      },
+      {
+        "label": "交出能交的就好",
+        "effects": {
+          "coursework": -5,
+          "stress": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": "christmas_gift_exchange",
+    "title": "聖誕交換禮物",
+    "text": "班上要辦聖誕交換禮物，規定 300 元以內。你看了看自己的存款，又看了看期末考日程。",
+    "weeks": [
+      14,
+      15
+    ],
+    "weight": 3,
+    "choices": [
+      {
+        "label": "認真挑一份禮物參加",
+        "require": {
+          "money": 300
+        },
+        "effects": {
+          "money": -300,
+          "mood": 10,
+          "stress": -5
+        }
+      },
+      {
+        "label": "包一包泡麵去參加",
+        "effects": {
+          "mood": 5,
+          "money": -50
+        }
+      },
+      {
+        "label": "說要讀書，不去了",
+        "effects": {
+          "coursework": 3,
+          "mood": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "winter_solstice_tangyuan",
+    "title": "系上冬至煮湯圓",
+    "text": "系學會在系館煮湯圓，順便辦期末前的小晚會。香味從走廊飄進圖書館。",
+    "weeks": [
+      15
+    ],
+    "weight": 4,
+    "choices": [
+      {
+        "label": "去吃湯圓、留下來看晚會",
+        "effects": {
+          "mood": 10,
+          "stress": -8,
+          "stamina": -3,
+          "coursework": -2
+        }
+      },
+      {
+        "label": "吃一碗就回去讀書",
+        "effects": {
+          "mood": 5,
+          "stress": -3
+        }
+      },
+      {
+        "label": "專心讀書，聞香就好",
+        "effects": {
+          "coursework": 3,
+          "mood": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": "member_art_exhibition",
+    "title": "難得一見的特展",
+    "text": "你關注已久的藝術／動漫特展今天剛好有特別活動，但這個時段剛好有必修課，你要翹課去嗎？",
+    "weeks": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weight": 1,
+    "choices": [
+      {
+        "label": "果斷翹課去看展",
+        "require": {
+          "money": 350
+        },
+        "outcomes": [
+          {
+            "chance": 55,
+            "title": "平安無事、滿載而歸",
+            "text": "教授今天剛好沒點名！你在展覽裡獲得滿滿的靈感與快樂。",
+            "effects": {
+              "mood": 10,
+              "stress": -8,
+              "ability": 2,
+              "money": -350
+            }
+          },
+          {
+            "chance": 35,
+            "title": "突擊點名慘遭抓包",
+            "text": "運氣不好，教授偏偏在今天突擊點名，助教還把缺席名單記下來了。",
+            "effects": {
+              "coursework": -6,
+              "mood": 3,
+              "stress": 5,
+              "money": -350
+            }
+          },
+          {
+            "chance": 10,
+            "title": "巧遇",
+            "text": "不僅沒被點名，還在展場巧遇知名創作者聊了起來，收穫超乎預期！",
+            "effects": {
+              "mood": 12,
+              "stress": -10,
+              "ability": 6,
+              "money": -350
+            }
+          }
+        ]
+      },
+      {
+        "label": "乖乖留下來上課",
+        "outcomes": [
+          {
+            "chance": 100,
+            "title": "什麼都沒發生",
+            "text": "這堂課一如往常地平淡。",
+            "effects": {
+              "coursework": 2,
+              "mood": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "member_exam_eve",
+    "title": "考前最後一夜的抉擇",
+    "text": "明天就是大考了！書桌上的講義還有最後三分之一沒看完，時鐘已經指向凌晨一點，你要熬夜把剩下的範圍硬啃完嗎？",
+    "weeks": [
+      7,
+      15
+    ],
+    "weight": 3,
+    "choices": [
+      {
+        "label": "爆肝熬夜，把剩下範圍全部讀完！",
+        "outcomes": [
+          {
+            "chance": 30,
+            "title": "精準命中考題！",
+            "text": "熬夜讀到的最後幾個章節幾乎全考出來了，寫起來順手無比。",
+            "effects": {
+              "ability": 6,
+              "coursework": 5,
+              "stamina": -12,
+              "stress": 5
+            }
+          },
+          {
+            "chance": 50,
+            "title": "讀完但精神不濟、粗心失分",
+            "text": "範圍是看完了，但睡眠不足導致腦袋轉不過來，粗心錯了好幾題。",
+            "effects": {
+              "ability": 2,
+              "coursework": 1,
+              "stamina": -15,
+              "stress": 8,
+              "mood": -5
+            }
+          },
+          {
+            "chance": 20,
+            "title": "鬧鐘沒聽到，直接錯過考試！",
+            "text": "清晨不小心在書桌前昏睡過去，驚醒時考試已經開始了！",
+            "effects": {
+              "coursework": -8,
+              "stamina": -10,
+              "mood": -12,
+              "stress": 12
+            }
+          }
+        ]
+      },
+      {
+        "label": "見好就收，養足精神上考場",
+        "outcomes": [
+          {
+            "chance": 70,
+            "title": "頭腦清醒，穩穩拿下基本盤",
+            "text": "睡飽後精神飽滿進考場，把有讀熟的題目全部穩穩拿下了。",
+            "effects": {
+              "stamina": 10,
+              "stress": -8,
+              "mood": 5,
+              "ability": 1
+            }
+          },
+          {
+            "chance": 30,
+            "title": "偏偏全考沒讀到的最後一章",
+            "text": "教授玩一把大的，題目全出在你昨晚放棄的最後三分之一範圍裡！",
+            "effects": {
+              "stamina": 8,
+              "coursework": -4,
+              "mood": -8,
+              "stress": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "member_maokong_night",
+    "title": "深夜衝貓空的熱血提議",
+    "text": "半夜十二點剛結束一場折磨人的報告討論，室友突然丟出一句「要不要騎車或走路去貓空看夜景泡茶？」，明天雖然沒早八，但體力快見底了。",
+    "weeks": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "weight": 1,
+    "choices": [
+      {
+        "label": "說走就走，上山吹風看燈海",
+        "require": {
+          "money": 250
+        },
+        "outcomes": [
+          {
+            "chance": 65,
+            "title": "整座城市的燈光像在幫你充飽電",
+            "text": "山上的夜風配熱茶舒服到不行，大家把這學期的壓力全喊進山谷裡，下山時整個人像重生一樣。",
+            "effects": {
+              "mood": 12,
+              "stress": -11,
+              "stamina": -10,
+              "money": -250
+            }
+          },
+          {
+            "chance": 35,
+            "title": "起大霧什麼都看不到",
+            "text": "千辛萬苦爬上去結果伸手不見五指，所有人對著一片白牆乾笑自拍，只好轉戰山下吃嘗香聚。",
+            "effects": {
+              "mood": 5,
+              "stress": -5,
+              "stamina": -11,
+              "money": -180
+            }
+          }
+        ]
+      },
+      {
+        "label": "果斷拒絕，回去躺平補眠",
+        "outcomes": [
+          {
+            "chance": 100,
+            "title": "一覺睡到自然醒的奢侈",
+            "text": "省了體力跟錢包，隔天精神飽滿起床看到室友在群組發白霧照，瞬間覺得自己超明智。",
+            "effects": {
+              "stamina": 9,
+              "stress": -3
+            }
+          }
+        ]
+      }
+    ]
   }
 ]

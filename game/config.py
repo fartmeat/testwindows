@@ -135,4 +135,5 @@ TURNS = [
 ]
 MAX_EVENTS_PER_WEEK = 1
 
-SECRET_KEY = os.environ.get("SECRET_KEY") or "campus-sim-demo-only"  # 正式上線請設定 SECRET_KEY 環境變數。
+# 正式上線時在 Render 設定環境變數 SECRET_KEY；本機沒設定就用預設值。
+SECRET_KEY = os.environ.get("SECRET_KEY") or "campus-sim-demo-only"

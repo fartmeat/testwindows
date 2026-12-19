@@ -29,14 +29,39 @@ def valid_numbers(values: object, nonnegative: bool = False) -> bool:
                and (not nonnegative or value >= 0) for key, value in values.items())
 
 
+def validate_outcomes(outcomes: object) -> list[str]:
+    """機率結果：每個都要有標題和效果，機率是正整數且加起來剛好 100。"""
+    if not isinstance(outcomes, list) or not outcomes:
+        return ["機率結果必須是非空清單。"]
+    errors = []
+    for outcome in outcomes:
+        if not isinstance(outcome, dict):
+            return ["機率結果必須是字典。"]
+        if not isinstance(outcome.get("title"), str) or not outcome["title"].strip():
+            errors.append("機率結果缺少標題。")
+        if not isinstance(outcome.get("text", ""), str):
+            errors.append("機率結果的說明必須是文字。")
+        if type(outcome.get("chance")) is not int or outcome["chance"] <= 0:
+            errors.append("機率結果的 chance 必須是正整數（百分比）。")
+        if not valid_numbers(outcome.get("effects")):
+            errors.append("機率結果的效果格式錯誤。")
+    if not errors and sum(o["chance"] for o in outcomes) != 100:
+        errors.append("機率結果的 chance 加起來必須是 100。")
+    return errors
+
+
 def validate_choice(choice: object) -> list[str]:
-    """檢查單一選項的文字、效果與選擇門檻。"""
+    """檢查單一選項的文字、效果（固定 effects 或機率 outcomes 二選一）與門檻。"""
     if not isinstance(choice, dict):
         return ["選項必須是字典。"]
     errors = []
     if not isinstance(choice.get("label"), str) or not choice["label"].strip():
         errors.append("選項缺少名稱。")
-    if not valid_numbers(choice.get("effects")):
+    if ("effects" in choice) == ("outcomes" in choice):
+        errors.append("選項必須有 effects 或 outcomes 其中一個。")
+    elif "outcomes" in choice:
+        errors.extend(validate_outcomes(choice["outcomes"]))
+    elif not valid_numbers(choice.get("effects")):
         errors.append("選項效果格式錯誤。")
     if not valid_numbers(choice.get("require", {}), nonnegative=True):
         errors.append("選項門檻格式錯誤。")
@@ -129,6 +154,17 @@ def current_event(state: GameState) -> dict:
     return event
 
 
+def pick_outcome(outcomes: list[dict], rng: random.Random) -> dict:
+    """依 chance（百分比）抽一個結果；同一局同一事件重整也會抽到同一個。"""
+    roll = rng.randint(1, 100)
+    total = 0
+    for outcome in outcomes:
+        total += outcome["chance"]
+        if roll <= total:
+            return outcome
+    return outcomes[-1]
+
+
 def resolve_choice(state: GameState, choice_index: int) -> None:
     """驗證選項後套用效果；危機就停止，否則接續下一回合或每週結算。"""
     if state.phase != Phase.WEEK_EVENT:
@@ -143,9 +179,17 @@ def resolve_choice(state: GameState, choice_index: int) -> None:
     if errors:
         state.last_message = "、".join(errors)
         return
+    result_text = ""
+    effects = choice.get("effects", {})
+    if "outcomes" in choice:
+        rng = make_rng(state.seed, "outcome", state.week, state.turn, event["id"], choice_index)
+        outcome = pick_outcome(choice["outcomes"], rng)
+        effects = outcome["effects"]
+        result_text = f"【{outcome['title']}】{outcome.get('text', '')}"
     before = state.player.to_dict()
-    state.player.apply_effects(choice["effects"])
+    state.player.apply_effects(effects)
     if check_crisis(state):
         return
-    state.last_message = f"{event['title']}：{choice['label']}。" + describe_changes(before, state.player)
+    state.last_message = (f"{event['title']}：{choice['label']}。{result_text}"
+                          + describe_changes(before, state.player))
     next_turn(state)

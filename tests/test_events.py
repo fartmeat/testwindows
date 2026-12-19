@@ -124,3 +124,62 @@ def test_event_roll_and_selection_use_week_and_turn(monkeypatch):
     expected = events.pick_event(events.load_events(config.EVENTS_PATH), 3,
                                  make_rng(17, "event", 3, 1))
     assert events.current_event(event_state) == expected
+
+
+def outcome_event(**choice_extra):
+    """測試用：一個選項帶兩個機率結果的事件。"""
+    choice = {"label": "賭一把", "outcomes": [
+        {"chance": 60, "title": "成功", "text": "好耶", "effects": {"mood": 10}},
+        {"chance": 40, "title": "失敗", "text": "可惡", "effects": {"mood": -10}}]}
+    choice.update(choice_extra)
+    return dict(events.FALLBACK_EVENT, id="gamble", weeks=[2], choices=[choice])
+
+
+def test_outcome_event_is_valid():
+    assert events.validate_event(outcome_event()) == []
+
+
+@pytest.mark.parametrize("change", [
+    {"effects": {"mood": 1}},                        # effects 和 outcomes 不能同時有
+    {"outcomes": []},
+    {"outcomes": [{"chance": 50, "title": "a", "effects": {"mood": 1}}]},   # 加起來不是 100
+    {"outcomes": [{"chance": 100, "title": "", "effects": {"mood": 1}}]},
+    {"outcomes": [{"chance": 100, "title": "a", "effects": {"luck": 1}}]},
+    {"outcomes": [{"chance": 100.0, "title": "a", "effects": {"mood": 1}}]},
+])
+def test_invalid_outcomes_are_rejected(change):
+    assert events.validate_event(outcome_event(**change))
+
+
+def test_choice_without_effects_or_outcomes_is_rejected():
+    event = dict(events.FALLBACK_EVENT, weeks=[2], choices=[{"label": "空"}])
+    assert events.validate_event(event)
+
+
+def test_pick_outcome_follows_chances():
+    outcomes = outcome_event()["choices"][0]["outcomes"]
+    picks = [events.pick_outcome(outcomes, make_rng(seed, "t"))["title"] for seed in range(2000)]
+    assert 0.55 < picks.count("成功") / len(picks) < 0.65
+
+
+def test_resolve_outcome_applies_one_result_and_shows_text(monkeypatch, tmp_path):
+    path = tmp_path / "events.json"
+    path.write_text(json.dumps([outcome_event()], ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(config, "EVENTS_PATH", path)
+    state = GameState(phase=Phase.WEEK_EVENT, week=2, seed=7, current_event_id="gamble")
+    mood = state.player.mood
+    events.resolve_choice(state, 0)
+    assert state.player.mood in (mood + 10, mood - 10)
+    assert "【成功】" in state.last_message or "【失敗】" in state.last_message
+
+
+def test_outcome_is_same_for_same_seed(monkeypatch, tmp_path):
+    path = tmp_path / "events.json"
+    path.write_text(json.dumps([outcome_event()], ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(config, "EVENTS_PATH", path)
+    results = []
+    for _ in range(2):
+        state = GameState(phase=Phase.WEEK_EVENT, week=2, seed=7, current_event_id="gamble")
+        events.resolve_choice(state, 0)
+        results.append(state.player.mood)
+    assert results[0] == results[1]

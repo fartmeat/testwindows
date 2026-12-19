@@ -81,3 +81,9 @@ tr.failed, .truth-down { color: var(--red); }
 /* 結局頁「差一點就達成」 */
 .near-miss { background: #fff7e0; border-left: 4px solid #d79b00; padding: 10px 16px; margin: 12px 0; }
 .near-miss ul { margin: 6px 0 0; padding-left: 20px; }
+
+/* 中途重新開始（v2.6） */
+.restart { margin-left: auto; font-size: 0.9rem; }
+.restart summary { cursor: pointer; color: #5b6571; }
+.restart form { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.restart button { padding: 4px 12px; }

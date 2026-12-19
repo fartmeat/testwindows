@@ -8,7 +8,14 @@
 </head>
 <body>
   <div class="page">
-    <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週{% if turn is defined %}・{{ turn.label }}{% endif %} / 共 {{ last_week }} 週</span></header>
+    <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週{% if turn is defined %}・{{ turn.label }}{% endif %} / 共 {{ last_week }} 週</span>
+      {% block restart %}
+      {# 中途重開：先點開摺疊再按確定，避免手滑；不用 JavaScript #}
+      <details class="restart"><summary>重新開始</summary>
+        <form method="post" action="{{ url_for('reset') }}"><span>確定放棄這學期？</span> <button type="submit" class="secondary">確定</button></form>
+      </details>
+      {% endblock %}
+    </header>
     <section class="dashboard" aria-label="玩家狀態">
       {% for bar in bars %}
       <div><div class="stat-title"><span>{{ bar.label }}</span><strong>{{ bar.value }}{% if bar.delta %} <small class="delta {{ 'up' if bar.good else 'down' }}">{{ '%+d'|format(bar.delta) }}</small>{% endif %}</strong></div>
