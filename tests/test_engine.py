@@ -450,7 +450,7 @@ def web_step(client, state):
         assert f"第 {state.week} 週｜{label}" in page
         response = client.post("/action", data={"action_id": "attend" if state.turn == 0 else "sleep"})
     elif state.phase == Phase.WEEK_EVENT:
-        assert "選擇本週回應" in page
+        assert "你要怎麼做？" in page or "選擇本週回應" in page  # 突發事件用假視窗，常規事件用一般頁
         event = events.current_event(state)
         available = [i for i, c in enumerate(event["choices"])
                      if not events.check_require(state.player, c.get("require", {}))]

@@ -7,7 +7,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from game import config, engine
 from game.models import GameState
-from game.ui import bar_values, bar_view, colorize_message
+from game.ui import bar_values, bar_view, colorize_message, number_view
 
 
 app = Flask(__name__)
@@ -47,6 +47,7 @@ def show_unimplemented(function_name: str):
     state.last_message = f"這個功能還沒實作：{function_name}"
     context["state"] = state
     context["bars"] = bar_view(state.player, None)
+    context["numbers"] = number_view(state.player, None)
     return render_template(template, **context)
 
 
@@ -73,6 +74,7 @@ def index():
     template, context = engine.get_view(state)
     # 跟上一頁顯示的數值比較，讓進度條從舊長度動到新長度；重新整理不會再動一次。
     context["bars"] = bar_view(state.player, session.get("shown_bars"))
+    context["numbers"] = number_view(state.player, session.get("shown_bars"))
     session["shown_bars"] = bar_values(state.player)
     session["state"] = state.to_dict()
     return render_template(template, **context)

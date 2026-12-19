@@ -26,8 +26,11 @@
         </div>
       </div>
       {% endfor %}
-      {% for key in ['money', 'ability'] %}
-      <div class="number-stat"><span>{{ stat_labels[key] }}</span><strong>{{ state.player|attr(key) }}</strong></div>
+      {# 右欄：沒有上限的數值用數字顯示，下面一行是這回合的變化 #}
+      {% for num in numbers %}
+      <div class="number-stat row-{{ loop.index }}"><span>{{ num.label }}</span><strong>{{ num.value }}</strong>
+        {% if num.delta %}<small class="delta {{ 'up' if num.good else 'down' }}">{{ '%+d'|format(num.delta) }}</small>{% endif %}
+      </div>
       {% endfor %}
     </section>
     {% if state.last_message %}<p class="message" role="status">{{ state.last_message|colorize }}</p>{% endif %}

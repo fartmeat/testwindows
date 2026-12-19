@@ -1,13 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
+{% if event.special %}
+{# v2.8 突發事件（事件資料寫 "special": true）用假視窗：卡片浮在畫面中間、後面調暗；玩家一定要選，所以不用關閉鈕，也不用 JavaScript #}
+<div class="event-overlay">
+  <section class="event-card" role="dialog" aria-modal="true" aria-labelledby="event-title">
+    {# 剛才行動的結果被蓋在後面，卡片最上面再顯示一次 #}
+    {% if state.last_message %}<p class="event-prev">{{ state.last_message|colorize }}</p>{% endif %}
+    <p class="event-badge">⚡ 突發事件・第 {{ state.week }} 週{{ turn.label }}</p>
+    <h1 id="event-title">{{ event.title }}</h1>
+    <p class="event-text">{{ event.text }}</p>
+    {# 後面的狀態列被調暗，卡片裡放一行目前數值方便做決定 #}
+    <p class="event-stats">目前：{% for bar in bars %}{{ bar.label }} {{ bar.value }}・{% endfor %}{% for num in numbers %}{{ num.label }} {{ num.value }}{% if not loop.last %}・{% endif %}{% endfor %}</p>
+    <h2>你要怎麼做？</h2>
+    {% include "_event_choices.html" %}
+  </section>
+</div>
+{% else %}
+{# 常規事件：一般頁面 #}
 <p class="week-label">第 {{ state.week }} 週｜{{ turn.label }}發生的事</p>
 <h1>{{ event.title }}</h1>
 <p class="event-text">{{ event.text }}</p>
 <h2>選擇本週回應</h2>
-<form method="post" action="{{ url_for('event') }}" class="choices">
-  {% for choice in choices %}<div class="choice">
-    <button type="submit" name="choice_index" value="{{ choice.index }}"{% if choice.errors %} disabled{% endif %}>{{ choice.label }}</button>
-    {% if choice.errors %}<p class="muted">{{ choice.errors|join('、') }}</p>{% endif %}
-  </div>{% endfor %}
-</form>
+{% include "_event_choices.html" %}
+{% endif %}
 {% endblock %}

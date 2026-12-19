@@ -92,6 +92,8 @@ def validate_event(event: dict) -> list[str]:
     weight = event.get("weight", 1)
     if not valid_weight(weight):
         errors.append("事件權重必須是大於零的有限數字。")
+    if not isinstance(event.get("special", False), bool):
+        errors.append("special 必須是 true 或 false。")  # v2.8：true 的事件用假視窗顯示
     choices = event.get("choices")
     if not isinstance(choices, list) or not 1 <= len(choices) <= config.MAX_EVENT_CHOICES:
         errors.append(f"事件必須有 1～{config.MAX_EVENT_CHOICES} 個選項。")

@@ -183,3 +183,37 @@ def test_outcome_is_same_for_same_seed(monkeypatch, tmp_path):
         events.resolve_choice(state, 0)
         results.append(state.player.mood)
     assert results[0] == results[1]
+
+
+
+def event_page(event_id, message=""):
+    from app import app
+    from game.engine import new_game
+    from game.models import Phase
+    state = new_game()
+    state.phase, state.week, state.current_event_id = Phase.WEEK_EVENT, 14, event_id
+    state.last_message = message
+    client = app.test_client()
+    with client.session_transaction() as saved:
+        saved["state"] = state.to_dict()
+    return client.get("/").get_data(as_text=True)
+
+
+def test_special_event_is_shown_as_overlay_card():
+    """v2.8：special 事件（組員寫的突發事件）用假視窗顯示。"""
+    page = event_page("member_maokong_night", "你選擇讀書：平時表現 +6")
+    assert 'class="event-overlay"' in page and 'role="dialog"' in page
+    assert "⚡ 突發事件" in page and "你要怎麼做？" in page
+    assert "目前：體力" in page and "金錢" in page
+    assert 'class="event-prev"' in page  # 剛才行動的結果也在卡片裡
+
+
+def test_regular_event_uses_normal_page():
+    page = event_page("christmas_gift_exchange")
+    assert "event-overlay" not in page and "選擇本週回應" in page
+
+
+def test_special_must_be_boolean():
+    event = {"id": "x", "title": "t", "text": "t", "weeks": [1], "special": "yes",
+             "choices": [{"label": "a", "effects": {"mood": 1}}]}
+    assert "special 必須是 true 或 false。" in events.validate_event(event)

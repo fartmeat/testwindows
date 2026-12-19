@@ -33,11 +33,12 @@ def colorize_message(text: str) -> Markup:
 
 
 BAR_KEYS = ("stamina", "stress", "mood", "coursework")
+NUMBER_KEYS = ("money", "ability")  # 沒有上限，用數字顯示（v2.7）
 
 
 def bar_values(player) -> dict[str, int]:
-    """取出要畫成進度條的數值，存進 session 供下一頁比較。"""
-    return {key: getattr(player, key) for key in BAR_KEYS}
+    """取出狀態列的數值（條和數字都算），存進 session 供下一頁比較。"""
+    return {key: getattr(player, key) for key in BAR_KEYS + NUMBER_KEYS}
 
 
 def bar_view(player, previous: dict | None) -> list[dict]:
@@ -55,3 +56,17 @@ def bar_view(player, previous: dict | None) -> list[dict]:
             "danger": key == "stress" and value >= config.STRESS_WARNING,
         })
     return bars
+
+
+def number_view(player, previous: dict | None) -> list[dict]:
+    """金錢、能力值：顯示數字和跟上一頁比的變化。"""
+    previous = previous or {}
+    numbers = []
+    for key in NUMBER_KEYS:
+        value = getattr(player, key)
+        delta = value - previous.get(key, value)
+        numbers.append({
+            "key": key, "label": config.STAT_LABELS[key], "value": value, "delta": delta,
+            "good": is_good_change(key, delta) if delta else None,
+        })
+    return numbers

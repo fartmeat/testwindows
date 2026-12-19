@@ -6,8 +6,7 @@ body { margin: 0; background: var(--ground); color: var(--ink); font-family: "Mi
 .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
 .masthead p { margin: 0; font-weight: 700; font-size: 1.25rem; }
 .dashboard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin: 24px 0; }
-.stat-title, .number-stat { display: flex; justify-content: space-between; gap: 8px; }
-.number-stat { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.stat-title { display: flex; justify-content: space-between; gap: 8px; }
 .track { position: relative; height: 12px; background: var(--ground); margin-top: 8px; overflow: hidden; border-radius: 6px; }
 .fill { height: 100%; background: var(--blue); }
 .fill.danger { background: var(--red); }
@@ -87,3 +86,30 @@ tr.failed, .truth-down { color: var(--red); }
 .restart summary { cursor: pointer; color: #5b6571; }
 .restart form { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .restart button { padding: 4px 12px; }
+
+/* 狀態列 v2.7：左兩欄是四條，第三欄是金錢、能力值的數字框 */
+.number-stat { grid-column: 3; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; padding: 4px 16px; border-left: 3px solid var(--line); }
+.number-stat.row-1 { grid-row: 1; }
+.number-stat.row-2 { grid-row: 2; }
+.number-stat span { width: 100%; color: var(--muted); }
+.number-stat strong { font-size: 1.6rem; line-height: 1.2; }
+.number-stat small.delta { font-size: 0.9rem; }
+@media (max-width: 640px) {
+  /* 手機：四條排成 2×2，兩個數字框放最下面並排 */
+  .number-stat.row-1, .number-stat.row-2 { grid-column: auto; grid-row: auto; }
+}
+
+/* 事件假視窗 v2.8：浮在畫面中間的卡片，橘色邊框跟平日行動區分 */
+.event-overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(32, 54, 83, 0.45); overflow-y: auto; }
+.event-card { width: min(720px, 100%); max-height: calc(100vh - 48px); overflow-y: auto; background: var(--paper); border-top: 8px solid #c26a12; border-radius: 8px; padding: 24px 32px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); }
+.event-badge { display: inline-block; margin: 0; padding: 2px 12px; border-radius: 999px; background: #fdf0e1; color: #8a4a08; font-weight: 700; }
+.event-card h1 { margin-top: 12px; }
+.event-card .event-text { margin: 12px 0 20px; }
+.event-card h2 { margin-top: 0; }
+.event-card .choices { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .event-overlay { padding: 12px; align-items: flex-start; }
+  .event-card { padding: 20px 16px; max-height: none; }
+}
+.event-stats { color: var(--muted); font-size: .95rem; margin: 0 0 16px; padding: 8px 12px; background: var(--ground); border-radius: 4px; }
+.event-prev { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); font-size: .95rem; }
