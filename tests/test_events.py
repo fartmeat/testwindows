@@ -249,5 +249,13 @@ def test_regular_event_result_has_no_overlay():
 
 def test_member_events_three_and_four_are_loaded():
     loaded = {e["id"]: e for e in events.load_events(config.EVENTS_PATH)}
-    for event_id in ("member_rain_10_percent", "member_sunny_trap"):
+    for event_id in ("member_rain_10_percent", "member_sunny_trap", "member_library_seat",
+                     "member_campus_bus", "member_zhinan_lunch"):
         assert loaded[event_id]["special"] is True
+
+
+
+def test_every_event_has_a_choice_anyone_can_pick():
+    """沒錢的玩家也一定有選項可以按，不會卡在事件頁。"""
+    for event in events.load_events(config.EVENTS_PATH):
+        assert any(not c.get("require") for c in event["choices"]), event["id"]
