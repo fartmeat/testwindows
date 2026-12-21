@@ -53,6 +53,12 @@ def handle_unimplemented(error: NotImplementedError):
     return show_unimplemented(name)
 
 
+@app.get("/healthz")
+def healthz():
+    """提供 Render 健康檢查端點，避免部署卡在 404。"""
+    return "ok", 200
+
+
 @app.get("/")
 def index():
     """顯示引擎指定的模板，也保存本週固定的事件代號。"""
