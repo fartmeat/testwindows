@@ -5,8 +5,8 @@ import os
 from flask import Flask, redirect, render_template, request, session
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from game import config, engine
-from game.models import GameState
+from game import config, engine, events
+from game.models import GameState, Phase
 from game.ui import bar_values, bar_view, colorize_message, number_view
 
 
@@ -75,6 +75,7 @@ def index():
     # 跟上一頁顯示的數值比較，讓進度條從舊長度動到新長度；重新整理不會再動一次。
     context["bars"] = bar_view(state.player, session.get("shown_bars"))
     context["numbers"] = number_view(state.player, session.get("shown_bars"))
+    context["event_result"] = session.pop("event_result", False)  # 只顯示一次，重新整理就消失
     session["shown_bars"] = bar_values(state.player)
     session["state"] = state.to_dict()
     return render_template(template, **context)
@@ -108,7 +109,11 @@ def action():
 def event():
     """接收事件選項編號。"""
     state = load_state()
+    special = state.phase == Phase.WEEK_EVENT and events.current_event(state).get("special", False)
     engine.choose_event(state, request.form.get("choice_index", ""))
+    # 突發事件選完後，下一頁用假視窗顯示結果（遊戲結束或選項無效時不顯示）
+    if special and state.phase not in (Phase.WEEK_EVENT, Phase.ENDING):
+        session["event_result"] = True
     return save_and_redirect(state)
 
 

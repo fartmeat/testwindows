@@ -34,6 +34,17 @@
       {% endfor %}
     </section>
     {% if state.last_message %}<p class="message" role="status">{{ state.last_message|colorize }}</p>{% endif %}
+    {% if event_result and state.last_message %}
+    {# v2.10 突發事件結果假視窗：按「繼續」勾選隱藏的核取方塊，CSS 就把視窗藏起來，不用 JavaScript #}
+    <input type="checkbox" id="close-result" class="close-result" hidden>
+    <div class="event-overlay result-overlay">
+      <section class="event-card result-card" role="dialog" aria-modal="true" aria-label="突發事件結果">
+        <p class="event-badge">⚡ 突發事件結果</p>
+        <p class="result-text">{{ state.last_message|colorize }}</p>
+        <label for="close-result" class="result-close">繼續</label>
+      </section>
+    </div>
+    {% endif %}
     <main>{% block content %}{% endblock %}</main>
     <footer>校園人生模擬器・期末專案 Demo</footer>
   </div>

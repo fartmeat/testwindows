@@ -113,3 +113,10 @@ tr.failed, .truth-down { color: var(--red); }
 }
 .event-stats { color: var(--muted); font-size: .95rem; margin: 0 0 16px; padding: 8px 12px; background: var(--ground); border-radius: 4px; }
 .event-prev { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+
+/* 突發事件結果假視窗 v2.10：數值變化放大顯示；按「繼續」後整個視窗隱藏 */
+.close-result:checked + .result-overlay { display: none; }
+.result-text { font-size: 1.15rem; margin: 16px 0 24px; line-height: 2.2; }
+.result-text .delta { font-size: 1.1rem; padding: 2px 10px; margin: 0 2px; }
+.result-close { display: inline-block; background: var(--blue); color: white; border-radius: 4px; font-weight: 700; padding: 11px 32px; cursor: pointer; }
+.result-close:hover { background: #193d6b; }

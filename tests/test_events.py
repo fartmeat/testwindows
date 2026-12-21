@@ -217,3 +217,37 @@ def test_special_must_be_boolean():
     event = {"id": "x", "title": "t", "text": "t", "weeks": [1], "special": "yes",
              "choices": [{"label": "a", "effects": {"mood": 1}}]}
     assert "special 必須是 true 或 false。" in events.validate_event(event)
+
+
+def test_special_event_result_shows_once_as_overlay():
+    """v2.10：突發事件選完，下一頁用假視窗顯示結果，重新整理就消失。"""
+    from app import app
+    from game.engine import new_game
+    state = new_game()
+    state.phase, state.week, state.current_event_id = Phase.WEEK_EVENT, 14, "member_rain_10_percent"
+    client = app.test_client()
+    with client.session_transaction() as saved:
+        saved["state"] = state.to_dict()
+    client.post("/event", data={"choice_index": "1"})
+    page = client.get("/").get_data(as_text=True)
+    assert "⚡ 突發事件結果" in page and 'for="close-result"' in page
+    assert "【" in page and 'class="delta' in page
+    assert "⚡ 突發事件結果" not in client.get("/").get_data(as_text=True)
+
+
+def test_regular_event_result_has_no_overlay():
+    from app import app
+    from game.engine import new_game
+    state = new_game()
+    state.phase, state.week, state.current_event_id = Phase.WEEK_EVENT, 14, "christmas_gift_exchange"
+    client = app.test_client()
+    with client.session_transaction() as saved:
+        saved["state"] = state.to_dict()
+    client.post("/event", data={"choice_index": "2"})
+    assert "⚡ 突發事件結果" not in client.get("/").get_data(as_text=True)
+
+
+def test_member_events_three_and_four_are_loaded():
+    loaded = {e["id"]: e for e in events.load_events(config.EVENTS_PATH)}
+    for event_id in ("member_rain_10_percent", "member_sunny_trap"):
+        assert loaded[event_id]["special"] is True
