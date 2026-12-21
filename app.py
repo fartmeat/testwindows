@@ -1,29 +1,16 @@
 """路由只接收表單、呼叫引擎、保存 session 並顯示或轉址。"""
 
-import os
-
 from flask import Flask, redirect, render_template, request, session
-from werkzeug.middleware.proxy_fix import ProxyFix
 
 from game import config, engine, events
 from game.models import GameState, Phase
-from game.ui import bar_values, bar_view, colorize_message, number_view
+from game.ui import background_for, bar_values, season_for, bar_view, colorize_message, number_view
 
 
 app = Flask(__name__)
-app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 # 讓模板可以用 {{ 文字|colorize }} 把數值變化標成紅綠色。
 app.jinja_env.filters["colorize"] = colorize_message
 app.config["SECRET_KEY"] = config.SECRET_KEY
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-if os.environ.get("SESSION_COOKIE_SECURE", "").lower() in ("1", "true", "yes"):
-    app.config["SESSION_COOKIE_SECURE"] = True
-if (
-    "gunicorn" in os.environ.get("SERVER_SOFTWARE", "")
-    and config.SECRET_KEY == "campus-sim-demo-only"
-):
-    app.logger.warning("目前使用預設開發 SECRET_KEY，正式上線請設定 SECRET_KEY 環境變數。")
 
 
 def load_state() -> GameState:
@@ -48,6 +35,8 @@ def show_unimplemented(function_name: str):
     context["state"] = state
     context["bars"] = bar_view(state.player, None)
     context["numbers"] = number_view(state.player, None)
+    context["background"] = background_for(state)
+    context["season"] = season_for(state)
     return render_template(template, **context)
 
 
@@ -76,6 +65,8 @@ def index():
     context["bars"] = bar_view(state.player, session.get("shown_bars"))
     context["numbers"] = number_view(state.player, session.get("shown_bars"))
     context["event_result"] = session.pop("event_result", False)  # 只顯示一次，重新整理就消失
+    context["background"] = background_for(state)
+    context["season"] = season_for(state)
     session["shown_bars"] = bar_values(state.player)
     session["state"] = state.to_dict()
     return render_template(template, **context)
@@ -115,12 +106,6 @@ def event():
     if special and state.phase not in (Phase.WEEK_EVENT, Phase.ENDING):
         session["event_result"] = True
     return save_and_redirect(state)
-
-
-@app.get("/healthz")
-def healthz():
-    """供雲端平台健康檢查使用，避免每次探測都寫入 session。"""
-    return "ok", 200
 
 
 @app.post("/reset")

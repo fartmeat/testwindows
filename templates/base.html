@@ -6,7 +6,7 @@
   <title>{% block title %}校園人生模擬器{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="bg-{{ background|default('gate') }}{% if season %} {{ season }}{% endif %}">
   <div class="page">
     <header class="masthead"><p>校園人生模擬器</p><span>第 {{ state.week }} 週{% if turn is defined %}・{{ turn.label }}{% endif %} / 共 {{ last_week }} 週</span>
       {% block restart %}
@@ -46,7 +46,7 @@
     </div>
     {% endif %}
     <main>{% block content %}{% endblock %}</main>
-    <footer>校園人生模擬器・期末專案 Demo</footer>
+    <footer>校園人生模擬器・期末專案 Demo｜背景照片來源：國立政治大學官網及網路公開照片，僅供課堂展示</footer>
   </div>
 </body>
 </html>

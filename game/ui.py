@@ -70,3 +70,40 @@ def number_view(player, previous: dict | None) -> list[dict]:
             "good": is_good_change(key, delta) if delta else None,
         })
     return numbers
+
+
+# 背景照片（v2.12）：依週數換場景，照片放在 static/bg/
+BACKGROUND_WEEKS = {
+    "fair": {3, 4},                  # 開學熱鬧、社團博覽會
+    "library_inside": {7},           # 期中考前在圖書館裡讀書
+    "dahsian": {14, 15},             # 期末考前：達賢圖書館
+    "street": {9},                   # 期中考完，回到指南路的日常
+    "library": {8, 16},              # 考試週：中正圖書館外觀
+    "gym": {10, 11, 12},             # 系際盃那幾週
+    "rain": {13},                    # 入冬的雨夜（12 月）
+}
+# 組員事件出現時，換成跟事件內容相符的照片
+EVENT_BACKGROUNDS = {
+    "member_library_seat": "dahsian",
+    "member_campus_bus": "bus",
+    "member_zhinan_lunch": "street",
+    "member_rain_10_percent": "rain",
+}
+WINTER_FROM_WEEK = 13  # 第 13 週起照片轉成冬天的冷色調
+
+
+def background_for(state) -> str:
+    """開學（第 1～2 週）與結局用校門；組員事件用事件照片；其他週照 BACKGROUND_WEEKS，剩下的在教室。"""
+    if state.phase.name in ("START", "REGISTRATION", "LOTTERY_RESULT", "ADD_DROP", "ENDING") or state.week <= 2:
+        return "gate"
+    if state.phase.name == "WEEK_EVENT" and state.current_event_id in EVENT_BACKGROUNDS:
+        return EVENT_BACKGROUNDS[state.current_event_id]
+    for name, weeks in BACKGROUND_WEEKS.items():
+        if state.week in weeks:
+            return name
+    return "classroom"
+
+
+def season_for(state) -> str:
+    """第 13 週以後（12 月）是冬天，結局頁不套用。"""
+    return "winter" if state.week >= WINTER_FROM_WEEK and state.phase.name != "ENDING" else ""

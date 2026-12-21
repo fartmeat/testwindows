@@ -120,3 +120,20 @@ tr.failed, .truth-down { color: var(--red); }
 .result-text .delta { font-size: 1.1rem; padding: 2px 10px; margin: 0 2px; }
 .result-close { display: inline-block; background: var(--blue); color: white; border-radius: 4px; font-weight: 700; padding: 11px 32px; cursor: pointer; }
 .result-close:hover { background: #193d6b; }
+
+/* 背景照片 v2.12：依週數換校門／教室／圖書館，淡淡地放在最底層 */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: center / cover no-repeat; opacity: 0.35; }
+body.bg-gate::before { background-image: url("bg/gate.jpg"); }
+body.bg-classroom::before { background-image: url("bg/classroom.jpg"); }
+body.bg-library::before { background-image: url("bg/library.jpg"); }
+.page { background: rgba(255, 255, 255, 0.92); }
+body.bg-fair::before { background-image: url("bg/fair.jpg"); }
+body.bg-gym::before { background-image: url("bg/gym.jpg"); }
+/* 第 13 週起（12 月）：照片降低彩度、偏冷偏暗，營造冬天的感覺 */
+body.winter::before { filter: saturate(0.45) brightness(0.85) hue-rotate(15deg); }
+body.winter { background: #e4e9f0; }
+body.bg-library_inside::before { background-image: url("bg/library_inside.jpg"); }
+body.bg-rain::before { background-image: url("bg/rain.jpg"); }
+body.bg-dahsian::before { background-image: url("bg/dahsian.jpg"); }
+body.bg-bus::before { background-image: url("bg/bus.jpg"); }
+body.bg-street::before { background-image: url("bg/street.jpg"); }
